@@ -60,7 +60,7 @@ def init_db():
                 reasons TEXT NOT NULL
             )
         """)
-# Initialize database when Flask imports the application
+   # Initialize database when Flask imports the application
 init_db()
 
 def analyze_url(raw):
