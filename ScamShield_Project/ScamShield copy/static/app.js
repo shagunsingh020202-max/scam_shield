@@ -72,3 +72,50 @@ async function loadHistory() {
 }
 document.getElementById("refreshBtn").addEventListener("click", loadHistory);
 loadHistory();
+
+document.getElementById("downloadReport").addEventListener("click", async () => {
+  const button = document.getElementById("downloadReport");
+  const message = input.value.trim();
+
+  if (!message) {
+    errorBox.textContent = "Please analyze a message before downloading the report.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Generating PDF...";
+
+  try {
+    const response = await fetch("/api/report", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ text: message })
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.error || "PDF generation failed.");
+    }
+
+    const pdfBlob = await response.blob();
+    const downloadUrl = URL.createObjectURL(pdfBlob);
+
+    const link = document.createElement("a");
+    link.href = downloadUrl;
+    link.download = "ScamShield_Security_Report.pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(downloadUrl);
+
+  } catch (error) {
+    errorBox.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.innerHTML = "↓ Download Security Report (PDF)";
+  }
+});
+
