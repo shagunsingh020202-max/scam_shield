@@ -22,7 +22,7 @@ from reportlab.platypus import (
 
 
 app = Flask(__name__)
-DB_PATH = "scamshield.db"
+DB_PATH = "/tmp/scamshield.db"
 
 
 # -----------------------------------------
@@ -111,7 +111,8 @@ def init_db():
                 reasons TEXT NOT NULL
             )
         """)
-
+# Initialize database when Flask imports the application
+init_db()
 
 # -----------------------------------------
 # URL ANALYSIS
