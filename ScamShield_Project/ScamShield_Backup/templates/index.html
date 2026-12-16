@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield | Message Safety Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">S</span>
+        <span>Scam<span class="accent">Shield</span>
+          <small>MESSAGE SAFETY INTELLIGENCE</small>
+        </span>
+      </a>
+      <span class="status"><i></i> LOCAL ANALYSIS ACTIVE</span>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <div class="eyebrow">
+          <span></span> DIGITAL SAFETY TOOLKIT
+        </div>
+        <h1>Think before<br><em>you click.</em></h1>
+        <p class="intro">
+          Check suspicious messages and links for common scam warning signs.
+          Get a clear risk estimate and practical next steps.
+        </p>
+      </section>
+
+      <!-- ANALYSIS SECTION -->
+
+      <section class="analyzer card">
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / ANALYSIS ENGINE</div>
+            <h2>Inspect a message</h2>
+          </div>
+          <span class="pill">TEXT + URL</span>
+        </div>
+
+        <label for="message">
+          Paste the message, email or URL below
+        </label>
+
+        <textarea
+          id="message"
+          maxlength="5000"
+          placeholder="Example: Your bank account will be blocked today. Verify your KYC immediately at http://example-link.test"
+        ></textarea>
+
+        <div class="input-foot">
+          <span>Do not enter real passwords, OTPs or private information.</span>
+          <span id="count">0 / 5000</span>
+        </div>
+
+        <div class="actions">
+          <button id="analyzeBtn" class="primary">
+            Analyze message <span>→</span>
+          </button>
+
+          <button id="clearBtn" class="secondary">
+            Clear
+          </button>
+
+          <button id="sampleBtn" class="sample">
+            Try sample
+          </button>
+        </div>
+
+        <div id="error" class="error" role="alert"></div>
+
+      </section>
+
+      <!-- RESULT SECTION -->
+
+      <section
+        id="result"
+        class="result card hidden"
+        aria-live="polite"
+      >
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 / SCAN REPORT</div>
+            <h2>Analysis result</h2>
+          </div>
+
+          <span id="riskPill" class="pill">RESULT</span>
+        </div>
+
+        <div class="score-row">
+
+          <div class="score-ring" id="scoreRing">
+            <div>
+              <strong id="score">0</strong>
+              <small>RISK SCORE</small>
+            </div>
+          </div>
+
+          <div>
+            <div id="riskLabel" class="risk-label">Low Risk</div>
+            <p id="riskSummary" class="muted">
+              Analysis summary
+            </p>
+          </div>
+
+        </div>
+
+        <h3>Signals detected</h3>
+
+        <ul id="reasons" class="reason-list"></ul>
+
+        <div class="advice">
+          <strong>Recommended action</strong>
+          <p id="advice"></p>
+        </div>
+
+        <p class="disclaimer">
+          This is a heuristic screening tool, not a guarantee or a
+          definitive fraud verdict. A low score does not prove a
+          message is safe.
+        </p>
+
+        <!-- NEW PDF DOWNLOAD BUTTON -->
+
+        <div class="actions report-actions">
+
+          <button id="downloadReport" class="primary">
+            <span>↓</span> Download Security Report (PDF)
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- HISTORY SECTION -->
+
+      <section class="history card">
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">03 / RECENT ACTIVITY</div>
+            <h2>Analysis history</h2>
+          </div>
+
+          <button id="refreshBtn" class="text-btn">
+            Refresh ↻
+          </button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <p class="muted">
+            Your recent scans will appear here.
+          </p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer>
+      <span>SCAMSHIELD · EDUCATIONAL PROJECT</span>
+      <span>Stay alert. Verify independently.</span>
+    </footer>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
